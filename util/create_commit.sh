@@ -19,7 +19,7 @@ RESET="\033[0m"
 trap 'echo "Last command exit code: $?"' EXIT
 get_message() {
 	ALL_MESSAGES=("quickfix" "bugix" "upd" "up" "removed commented code" "added verbose" "update version" "renamed methods" "refactoring" "using other data" \
-	"fixed style" "format" "fixed lines" "updated style", "fix", "minor improvements")
+	"fixed style" "format" "fixed lines" "updated style" "fix" "minor improvements")
 	MESSAGES_COUNT=${#ALL_MESSAGES[@]}
 	MESSAGE=${ALL_MESSAGES[ $RANDOM % ${MESSAGES_COUNT}  ]}
 	echo ${MESSAGE}

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -ex
 
-REPO=git@gitlab.alberblanc.com:mlnn/botik_tmp.git 		# change
+REPO=git@gitlab.alberblanc.com:trading/botik/changedetection.io.git 		# change
 
 COMMITS_COUNT=10							   			# change
 COMMITS_COUNT=$((COMMITS_COUNT + $RANDOM % 10 - 5))	    # COMMITS_COUNT +-5
@@ -19,15 +19,15 @@ RESET="\033[0m"
 trap 'echo "Last command exit code: $?"' EXIT
 get_message() {
 	ALL_MESSAGES=("quickfix" "bugix" "upd" "up" "removed commented code" "added verbose" "update version" "renamed methods" "refactoring" "using other data" \
-	"fixed style" "format" "fixed lines" "updated style" "fix" "minor improvements")
+	"fixed style" "format" "fixed lines" "updated style" "fix" "minor improvements" "wip")
 	MESSAGES_COUNT=${#ALL_MESSAGES[@]}
 	MESSAGE=${ALL_MESSAGES[ $RANDOM % ${MESSAGES_COUNT}  ]}
 	echo ${MESSAGE}
 }
 
 get_branch_name() {
-	ALL_NAMES=("_cleanup" "_verbose" "_fix" "_fast_reader" "_update" "_new_cluster" "_fix_cluster" "_reconnect_error" \
-	"_bugfix" "_top" "_atts" "_fix_style" "_attributes" "_fix" "_storage" "_format" "_versions")
+	ALL_NAMES=("_cleanup" "_verbose" "_fix" "_fast_reader" "_update" "_reconnect_error" "_exp" "_experiment" "wip" "test" \
+	"_bugfix" "_top" "_atts" "_fix_style" "_attributes" "_fix" "_format" "_versions" "_experiment" "_utils")
 	NAMES_COUNT=${#ALL_NAMES[@]}
 	NAME=${ALL_NAMES[ $RANDOM % ${NAMES_COUNT}  ]}
 	echo ${NAME}
